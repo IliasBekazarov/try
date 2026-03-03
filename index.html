@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои дела</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f9; display: flex; justify-content: center; padding-top: 50px; }
+        .todo-container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 300px; }
+        h2 { text-align: center; color: #333; }
+        
+        /* Поле ввода и кнопка */
+        .input-group { display: flex; gap: 5px; }
+        input { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        button#add-btn { padding: 8px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        
+        /* Список дел */
+        ul { list-style: none; padding: 0; margin-top: 20px; }
+        li { background: #fff; border-bottom: 1px solid #eee; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
+        li:last-child { border-bottom: none; }
+        .delete-btn { background: #ff4d4d; color: white; border: none; padding: 5px 8px; border-radius: 3px; cursor: pointer; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="todo-container">
+    <h2>Список дел</h2>
+    <div class="input-group">
+        <input type="text" id="todo-input" placeholder="Что нужно сделать?">
+        <button id="add-btn">Добавить</button>
+    </div>
+    <ul id="todo-list"></ul>
+</div>
+
+<script>
+    const input = document.getElementById('todo-input');
+    const addBtn = document.getElementById('add-btn');
+    const todoList = document.getElementById('todo-list');
+
+    // Функция добавления задачи
+    addBtn.addEventListener('click', () => {
+        const taskText = input.value;
+
+        if (taskText !== '') {
+            // Создаем элемент списка li
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span>${taskText}</span>
+                <button class="delete-btn">Удалить</button>
+            `;
+
+            // Логика удаления задачи
+            li.querySelector('.delete-btn').addEventListener('click', () => {
+                li.remove();
+            });
+
+            // Добавляем li в список ul
+            todoList.appendChild(li);
+            input.value = ''; // Очищаем поле ввода
+        }
+    });
+</script>
+
+</body>
+</html>
